@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio Elementos | Arquitetura & Experiência</title>
+    
+    <!-- ========================================== -->
+    <!-- BLOCO 1: DEPENDÊNCIAS EXTERNAS ESSENCIAIS  -->
+    <!-- ========================================== -->
+    <!-- Tailwind CSS (CDN para desenvolvimento) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts (Montserrat para títulos e textos) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">    
+    <!-- ========================================== -->
+    <!-- BLOCO 2: CONFIGURAÇÃO JAVASCRIPT DO TAILWIND -->
+    <!-- ========================================== -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        serif: ['Montserrat', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            bg: '#F4F4F4',
+                            dark: '#1C1A19',
+                            footer: '#221C1A',
+                            gray: '#8A8A8A',
+                            textBase: '#4A4A4A'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- ========================================== -->
+    <!-- BLOCO 3: CSS PERSONALIZADO                 -->
+    <!-- ========================================== -->
+    <style>
+        body {
+            background-color: #F4F4F4;
+            color: #1C1A19;
+        }
+        
+        /* Animação de entrada na página principal */
+        .fade-in {
+            animation: fadeIn 1.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Ocultar barra de rolagem mas manter funcionalidade */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        @media (min-width: 768px) {
+            .md\:px-24 {
+                padding-left: 12rem;
+                padding-right: 6rem;
+            }
+        }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-brand-dark selection:text-white">
+
+    <!-- ========================================== -->
+    <!-- BLOCO 4: ESTRUTURA HTML DA PÁGINA          -->
+    <!-- ========================================== -->
+
+    <!-- NAVEGAÇÃO -->
+    <nav class="fixed w-full z-50 top-0 left-0 py-8 px-6 md:px-12 flex justify-between items-center text-xs font-semibold tracking-[0.2em] uppercase mix-blend-difference text-white transition-transform duration-300 ease-in-out">
+        <div id="menu-open-btn" class="flex items-center gap-3 cursor-pointer hover:opacity-70 transition">
+            <!-- Ícone Menu SVG Inline (sem link externo) -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg> 
+            MENU
+        </div>
+        
+        <!-- Logo Textual -->
+        <div class="flex items-center gap-1 font-serif text-lg tracking-widest cursor-pointer">
+            <span class="w-6 h-6 border border-white flex items-center justify-center text-xs mr-1">E</span>
+            LOGO
+        </div>
+        
+        <a href="#contato" class="hover:opacity-70 transition">
+            CONTATO
+        </a>
+    </nav>
+
+    <!-- MENU OVERLAY -->
+    <div id="menu-overlay" class="fixed inset-0 w-full h-screen bg-brand-dark text-white z-[100] flex flex-col items-center justify-center gap-8 opacity-0 pointer-events-none transition-opacity duration-300 ease-in-out">
+        <!-- Botão de Fechar -->
+        <button id="menu-close-btn" class="absolute top-8 right-6 md:right-12 text-xs font-semibold tracking-[0.2em] uppercase flex items-center gap-3 hover:opacity-70 transition">
+            FECHAR
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+
+        <!-- Links de Navegação -->
+        <nav class="flex flex-col items-center gap-6 text-center">
+            <a href="#pilares" class="font-serif text-3xl md:text-5xl uppercase tracking-widest hover:opacity-70 transition">Pilares</a>
+            <a href="#acervo" class="font-serif text-3xl md:text-5xl uppercase tracking-widest hover:opacity-70 transition">Acervo</a>
+            <a href="#contato" class="font-serif text-3xl md:text-5xl uppercase tracking-widest hover:opacity-70 transition">Contato</a>
+        </nav>
+
+        <!-- Logo no Overlay -->
+        <div class="absolute bottom-16 flex items-center gap-1 font-serif text-lg tracking-widest">
+            <span class="w-6 h-6 border border-white flex items-center justify-center text-xs mr-1">E</span>
+            LOGO
+        </div>
+    </div>
+
+    <!-- HERO SECTION (Topo) -->
+    <header class="pt-32 pb-16 px-6 md:px-12 max-w-[1800px] mx-auto fade-in">
+        <div class="flex flex-col md:flex-row gap-8">
+            <!-- Indicadores Numéricos -->
+            <div class="hidden md:flex flex-col items-center pt-8 w-12">
+                <ul class="text-[10px] font-bold space-y-4 text-brand-dark mb-4">
+                    <li>1</li>
+                    <li class="opacity-30">2</li>
+                    <li class="opacity-30">3</li>
+                </ul>
+                <div class="w-px h-16 bg-brand-dark"></div>
+            </div>
+
+            <div class="flex-1 relative">
+                <!-- Imagem Principal -->
+                <div class="w-full h-[50vh] md:h-[65vh] overflow-hidden bg-gray-200 group cursor-pointer relative">
+                    <img src="img/freepik_2785036868.jpeg" 
+                         alt="Detalhe Arquitetônico" 
+                         class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000 ease-out">
+                    
+                    <!-- Overlay para legibilidade do texto -->
+                    <div class="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent"></div>
+
+                    <!-- Texto sobreposto -->
+                    <div class="absolute top-1/2 -translate-y-1/2 left-6 md:left-12 max-w-sm md:max-w-md z-10">
+                        <h1 class="font-sans text-2xl md:text-4xl font-semibold tracking-wide uppercase leading-tight text-white">
+                            A assinatura dos quatro elementos elevada à sua máxima expressão.
+                        </h1>
+                    </div>
+                </div>
+                
+                <!-- Controles do slider centralizados -->
+                <div class="flex justify-start items-center mt-4">
+                    <div class="flex gap-4">
+                        <!-- Setas SVG Inline -->
+                        <button class="w-4 h-4 rounded-full border border-brand-dark flex items-center justify-center hover:bg-brand-dark hover:text-white transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                        </button>
+                        <button class="w-4 h-4 rounded-full border border-brand-dark bg-brand-dark text-white flex items-center justify-center hover:bg-transparent hover:text-brand-dark transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-[1800px] mx-auto">
+        
+        <!-- SECÇÃO: Manifesto e Método -->
+        <section class="py-12 px-6 md:px-12 flex flex-col md:flex-row justify-center gap-16 md:gap-24 relative z-10 bg-brand-bg">
+            <div class="md:w-1/2 max-w-lg">
+                <p class="text-[10px] tracking-[0.2em] uppercase mb-4 text-brand-gray font-semibold">Manifesto</p>
+                <h2 class="font-serif text-2xl mb-4 text-brand-dark">A essência a preceder a matéria.</h2>
+                <p class="font-sans text-sm font-light leading-relaxed text-[#4A4A4A] text-justify">
+                    Orquestramos água, terra, fogo e ar para conceber espaços que transcendem o ordinário. Para além da estética, forjamos o habitat no seu estado mais puro, intencional e exclusivo.
+                </p>
+            </div>
+            
+            <div class="md:w-1/2 max-w-lg">
+                <p class="text-[10px] tracking-[0.2em] uppercase mb-4 text-brand-gray font-semibold">O Método</p>
+                <h2 class="font-serif text-2xl mb-4 text-brand-dark">Quatro elementos. Uma obra atemporal.</h2>
+                <p class="font-sans text-sm font-light leading-relaxed text-[#4A4A4A] text-justify">
+                    O nosso processo é uma tradução literal da natureza. A fluidez da imersão (Água), a solidez inabalável do conceito (Terra), a energia transformadora do design (Fogo) e a elevação da experiência humana (Ar). Uma alquimia perfeita entre intenção e matéria.
+                </p>
+            </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- EFEITO STICKY STACKING: Blocos colam no topo e deslizam juntas -->
+        <!-- ============================================================== -->
+        <section id="pilares" class="w-full mt-16 flex flex-col relative">
+            
+            <!-- PILAR 1: URBANISMO (Z-INDEX 0) -->
+            <div class="flex flex-col md:flex-row w-full h-auto md:h-screen md:sticky top-0 group cursor-default z-0">
+                <div class="w-full md:w-1/2 h-[50vh] md:h-full overflow-hidden relative">
+                    <img src="img/1 lote.jpeg" 
+                         alt="Vista aérea de loteamento urbano" 
+                         class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000 ease-out">
+                </div>
+                <div class="w-full md:w-1/2 flex items-center px-8 py-16 md:px-24 bg-brand-bg md:h-full">
+                    <div class="max-w-md w-full">
+                        <p class="inline-block bg-white px-4 py-2 text-[10px] tracking-[0.2em] uppercase mb-8 text-brand-gray font-semibold transition-colors duration-700 group-hover:text-brand-dark">1 &nbsp;&nbsp; URBANISMO & DESENVOLVIMENTO</p>
+                        <h2 class="font-serif text-4xl md:text-5xl mb-8 text-brand-dark">O espaço como legado.</h2>
+                        
+                        <div class="mb-6">
+                            <h3 class="font-sans text-sm font-bold text-brand-dark uppercase tracking-wide mb-[30px]">Masterplans & Loteamentos</h3>
+                            <p class="font-sans text-sm font-light leading-relaxed text-[#4A4A4A]">A génese da nossa visão estratégica. Concebemos masterplans visionários com um foco rigoroso na exclusividade, integração urbana e valorização perene do ativo.</p>
+                        </div>
+                        
+                        <div class="mb-12">
+                            <h3 class="font-sans text-sm font-bold text-brand-dark uppercase tracking-wide mb-[30px]">Condomínios</h3>
+                            <p class="font-sans text-sm font-light leading-relaxed text-[#4A4A4A]">Refúgios horizontais de luxo, projetados para garantir privacidade absoluta, paisagismo imersivo e uma qualidade de vida sem precedentes.</p>
+                        </div>
+
+                        <a href="#" class="flex items-center gap-4 text-[10px] font-bold tracking-[0.2em] uppercase hover:opacity-70 transition text-brand-dark">
+                            Saber mais <div class="w-12 h-px bg-brand-dark"></div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PILAR 2: ARQUITETURA (Z-INDEX 10) -->
+            <div class="flex flex-col md:flex-row w-full h-auto md:h-screen md:sticky top-0 group cursor-default z-10">
+                <div class="w-full md:w-1/2 h-[50vh] md:h-full overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1600607686527-6fb886090705?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                         alt="Fachada de Residência Alto Padrão" 
+                         class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000 ease-out">
+                </div>
+                <div class="w-full md:w-1/2 flex items-center px-8 py-16 md:px-24 bg-brand-bg md:h-full">
+                    <div class="max-w-md w-full">
+                        <p class="inline-block bg-white px-4 py-2 text-[10px] tracking-[0.2em] uppercase mb-8 text-brand-gray font-semibold transition-colors duration-700 group-hover:text-brand-dark">2 &nbsp;&nbsp; ARQUITETURA & VAREJO</p>
+                        <h2 class="font-serif text-4xl md:text-5xl mb-8 text-brand-dark">A consagração do destino.</h2>
+                        
+                        <div class="mb-6">
+                            <h3 class="font-sans text-sm font-bold text-brand-dark uppercase tracking-wide mb-[30px]">Residências</h3>
+                            <p class="font-sans text-sm font-light leading-relaxed text-[#4A4A4A]">Santuários particulares de altíssimo padrão, onde a arquitetura se molda à identidade do cliente, elevando a rotina à categoria de arte.</p>
+                        </div>
+                        
+                        <div class="mb-12">
+                            <h3 class="font-sans text-sm font-bold text-brand-dark uppercase tracking-wide mb-[30px]">Malls & Centros Comerciais</h3>
+                            <p class="font-sans text-sm font-light leading-relaxed text-[#4A4A4A]">Ecossistemas comerciais de vanguarda. Ambientes desenhados para ditar tendências, prolongar a permanência e maximizar o valor percecionado.</p>
+                        </div>
+
+                        <a href="#" class="flex items-center gap-4 text-[10px] font-bold tracking-[0.2em] uppercase hover:opacity-70 transition text-brand-dark">
+                            Saber mais <div class="w-12 h-px bg-brand-dark"></div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PILAR 3: DESIGN (Z-INDEX 20) -->
+            <div class="flex flex-col md:flex-row w-full h-auto md:h-screen md:sticky top-0 group cursor-default z-20">
+                <div class="w-full md:w-1/2 h-[50vh] md:h-full overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1599696848652-f0ff23bc911f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                         alt="Detalhe de Design e Ourivesaria" 
+                         class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000 ease-out">
+                </div>
+                <div class="w-full md:w-1/2 flex items-center px-8 py-16 md:px-24 bg-brand-bg md:h-full">
+                    <div class="max-w-md w-full">
+                        <p class="inline-block bg-white px-4 py-2 text-[10px] tracking-[0.2em] uppercase mb-8 text-brand-gray font-semibold transition-colors duration-700 group-hover:text-brand-dark">3 &nbsp;&nbsp; DESIGN AUTORAL</p>
+                        <h2 class="font-serif text-4xl md:text-5xl mb-8 text-brand-dark">O rigor à escala do toque.</h2>
+                        
+                        <div class="mb-12">
+                            <h3 class="font-sans text-sm font-bold text-brand-dark uppercase tracking-wide mb-[30px]">Joias & Móveis</h3>
+                            <p class="font-sans text-sm font-light leading-relaxed text-[#4A4A4A]">A essência da nossa assinatura traduzida no detalhe. Peças exclusivas e esculturais que unem exatidão técnica, curadoria de materiais nobres e excelência artesanal.</p>
+                        </div>
+
+                        <a href="#" class="flex items-center gap-4 text-[10px] font-bold tracking-[0.2em] uppercase hover:opacity-70 transition text-brand-dark">
+                            Saber mais <div class="w-12 h-px bg-brand-dark"></div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+        
+        <!-- SECÇÃO: Acervo (Z-INDEX 30 - Passa por cima de tudo) -->
+        <section id="acervo" class="py-16 w-full overflow-hidden mt-12 bg-brand-bg relative z-30">
+            <div class="px-6 md:px-12 mb-12 flex flex-col md:flex-row justify-between items-end gap-6 max-w-[1800px] mx-auto w-full">
+                <div>
+                    <p class="text-[10px] tracking-[0.2em] uppercase mb-4 text-brand-gray font-semibold">04 // Acervo</p>
+                    <h2 class="font-serif text-3xl md:text-4xl text-brand-dark">Obras que definem histórias.</h2>
+                </div>
+                <a href="#" class="inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase border-b border-brand-dark pb-1 hover:text-brand-gray hover:border-brand-gray transition text-brand-dark">
+                    Ver todo o acervo 
+                    <!-- Ícone Seta SVG Inline -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                </a>
+            </div>
+            
+            <div class="flex gap-4 px-6 md:px-12 overflow-x-auto pb-8 snap-x scrollbar-hide max-w-[1800px] mx-auto w-full">
+                <div class="min-w-[80vw] md:min-w-[35vw] h-[45vh] snap-center relative group overflow-hidden cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Lote 23A" 
+                         class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000 ease-out">
+                    <div class="absolute bottom-6 left-6 bg-brand-bg px-4 py-2">
+                        <p class="font-sans text-xs font-semibold uppercase tracking-widest text-brand-dark">Lote 23A</p>
+                    </div>
+                </div>
+                <div class="min-w-[80vw] md:min-w-[35vw] h-[45vh] snap-center relative group overflow-hidden cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1512915922686-57c11dde9b6b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Lote 25" 
+                         class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000 ease-out">
+                    <div class="absolute bottom-6 left-6 bg-brand-bg px-4 py-2">
+                        <p class="font-sans text-xs font-semibold uppercase tracking-widest text-brand-dark">Lote 25</p>
+                    </div>
+                </div>
+                <div class="min-w-[80vw] md:min-w-[35vw] h-[45vh] snap-center relative group overflow-hidden cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1600566753086-00f18efc2297?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Lote 43" 
+                         class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000 ease-out">
+                    <div class="absolute bottom-6 left-6 bg-brand-bg px-4 py-2">
+                        <p class="font-sans text-xs font-semibold uppercase tracking-widest text-brand-dark">Lote 43</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="contato" class="bg-brand-footer text-white py-16 px-6 md:px-12 relative z-30 flex flex-col justify-center">
+        <div class="max-w-[1800px] mx-auto w-full flex flex-col md:flex-row justify-between items-start md:items-center gap-12">
+            
+            <div class="max-w-md">
+                <h2 class="font-serif text-4xl mb-6">Contato</h2>
+                
+                <ul class="text-[11px] uppercase tracking-widest font-light text-gray-400 space-y-4 mb-8">
+                    <li class="flex items-start gap-3">
+                        <div class="w-1.5 h-1.5 bg-gray-400 rounded-full mt-1.5"></div>
+                        Av. Dos Vinhedos, 200 - Sala 06<br>Morada da Colina, Uberlândia/MG
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <div class="w-1.5 h-1.5 bg-gray-400 rounded-full"></div>
+                        +55 34 2018-1024
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <div class="w-1.5 h-1.5 bg-gray-400 rounded-full"></div>
+                        comercial@starturbanismo.com.br
+                    </li>
+                </ul>
+
+                <a href="#" class="inline-block bg-white text-black text-[10px] font-bold tracking-[0.2em] uppercase py-4 px-6 hover:bg-gray-200 transition duration-300">
+                    Agendar Consultoria Exclusiva
+                </a>
+            </div>
+
+            <div class="flex items-center gap-3 opacity-80">
+                <div class="flex flex-col gap-0.5">
+                    <div class="w-10 h-10 border border-white flex items-center justify-center text-xl font-serif">E</div>
+                </div>
+                <span class="font-sans text-2xl tracking-widest font-light">LOGO</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- BLOCO 5: SCRIPTS JAVASCRIPT PERSONALIZADOS -->
+    <!-- ========================================== -->
+    <script>
+        // O script de ícones externos foi removido, tornando o código mais leve e independente.
+        
+        // Script para ocultar/mostrar a navegação ao rolar a página
+        const nav = document.querySelector('nav');
+        let lastScrollY = window.scrollY;
+
+        window.addEventListener('scroll', () => {
+            // Oculta a navegação apenas após rolar um pouco para baixo, para não sumir no topo.
+            if (window.scrollY > lastScrollY && window.scrollY > 100) {
+                // Rolando para baixo
+                nav.classList.add('-translate-y-full');
+            } else {
+                // Rolando para cima
+                nav.classList.remove('-translate-y-full');
+            }
+            lastScrollY = window.scrollY;
+        });
+
+        // --- Funcionalidade do Menu Overlay ---
+        const menuOpenBtn = document.getElementById('menu-open-btn');
+        const menuCloseBtn = document.getElementById('menu-close-btn');
+        const menuOverlay = document.getElementById('menu-overlay');
+        const menuLinks = menuOverlay.querySelectorAll('nav a');
+        const body = document.body;
+
+        const toggleMenu = (show) => {
+            if (show) {
+                menuOverlay.classList.remove('pointer-events-none');
+                menuOverlay.classList.add('opacity-100');
+                body.style.overflow = 'hidden'; // Impede o scroll do corpo da página
+            } else {
+                menuOverlay.classList.add('pointer-events-none');
+                menuOverlay.classList.remove('opacity-100');
+                body.style.overflow = ''; // Restaura o scroll
+            }
+        };
+
+        menuOpenBtn.addEventListener('click', () => toggleMenu(true));
+        menuCloseBtn.addEventListener('click', () => toggleMenu(false));
+        menuLinks.forEach(link => {
+            link.addEventListener('click', () => toggleMenu(false));
+        });
+    </script>
+</body>
+</html>
